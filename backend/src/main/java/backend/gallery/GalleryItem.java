@@ -31,6 +31,10 @@ public class GalleryItem {
     @Column(name = "category")
     private String category;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "shape")
+    private NailShape shape;
+
     @Column(name = "created_at")
     private OffsetDateTime createdAt;
 
@@ -40,4 +44,5 @@ public class GalleryItem {
     public MediaType getMediaType() { return mediaType; }
     public String getCategory() { return category; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
+    public NailShape getShape() { return shape; }
 }
