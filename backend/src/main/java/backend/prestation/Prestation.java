@@ -23,6 +23,14 @@ public class Prestation {
 
     @Column(name = "duration_minutes")
     private int durationMinutes;
+        protected Prestation() {
+    }
+
+    public Prestation(String name, int priceCents, int durationMinutes) {
+        this.name = name;
+        this.priceCents = priceCents;
+        this.durationMinutes = durationMinutes;
+    }
 
     public Long getId() { return id; }
     public String getName() { return name; }
