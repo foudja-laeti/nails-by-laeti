@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-
+import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar";
 type Prestation = {
   id: number;
   name: string;
@@ -28,14 +29,17 @@ async function PrestationList() {
   const prestations = await getPrestations();
 
   return (
-    <ul className="mt-4 space-y-3">
+    <ul className="mt-10 grid gap-4 sm:grid-cols-2">
       {prestations.map((p) => (
-        <li key={p.id} className="flex justify-between rounded-lg border p-4">
+        <li
+          key={p.id}
+          className="flex items-center justify-between rounded-2xl border border-blush-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blush-200/50"
+        >
           <div>
             <p className="font-medium">{p.name}</p>
-            <p className="text-sm text-gray-500">{p.durationMinutes} min</p>
+            <p className="text-sm text-ink/50">{p.durationMinutes} min</p>
           </div>
-          <p className="font-semibold">{formatPrice(p.priceCents)}</p>
+          <p className="font-display text-2xl text-blush-600">{formatPrice(p.priceCents)}</p>
         </li>
       ))}
     </ul>
@@ -44,12 +48,17 @@ async function PrestationList() {
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-2xl p-8">
-      <h1 className="text-3xl font-bold">Nails by Laeti</h1>
-      <h2 className="mt-8 text-xl font-semibold">Mes prestations</h2>
-      <Suspense fallback={<p className="mt-4 text-gray-500">Chargement des prestations...</p>}>
-        <PrestationList />
-      </Suspense>
+    <main>
+          
+      <Navbar />
+      <Hero />
+      <section id="tarifs" className="mx-auto max-w-4xl px-6 py-24">
+        <h2 className="text-center font-display text-4xl">Mes prestations</h2>
+        <p className="mt-3 text-center font-light text-ink/60">Des tarifs clairs, sans surprise.</p>
+        <Suspense fallback={<p className="mt-10 text-center text-ink/50">Chargement...</p>}>
+          <PrestationList />
+        </Suspense>
+      </section>
     </main>
   );
 }
