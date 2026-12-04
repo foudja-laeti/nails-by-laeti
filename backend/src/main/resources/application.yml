@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nails_db
+    username: postgres
+    password: ${DB_PASSWORD}
