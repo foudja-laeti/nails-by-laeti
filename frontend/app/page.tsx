@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
+import GalleryGrid, { type GalleryItem } from "@/components/GalleryGrid";
+
 type Prestation = {
   id: number;
   name: string;
@@ -14,6 +16,14 @@ async function getPrestations(): Promise<Prestation[]> {
   const res = await fetch(`${API_URL}/api/prestations`);
   if (!res.ok) {
     throw new Error("Impossible de charger les prestations");
+  }
+  return res.json();
+}
+
+async function getGallery(): Promise<GalleryItem[]> {
+  const res = await fetch(`${API_URL}/api/gallery`);
+  if (!res.ok) {
+    throw new Error("Impossible de charger la galerie");
   }
   return res.json();
 }
@@ -46,18 +56,33 @@ async function PrestationList() {
   );
 }
 
+async function GalleryList() {
+  const items = await getGallery();
+  return <GalleryGrid items={items} />;
+}
+
 export default function Home() {
   return (
     <main>
-          
       <Navbar />
       <Hero />
+
       <section id="tarifs" className="mx-auto max-w-4xl px-6 py-24">
         <h2 className="text-center font-display text-4xl">Mes prestations</h2>
         <p className="mt-3 text-center font-light text-ink/60">Des tarifs clairs, sans surprise.</p>
         <Suspense fallback={<p className="mt-10 text-center text-ink/50">Chargement...</p>}>
           <PrestationList />
         </Suspense>
+      </section>
+
+      <section id="galerie" className="bg-blush-50 py-24">
+        <div className="mx-auto max-w-5xl px-6">
+          <h2 className="text-center font-display text-4xl">Mes réalisations</h2>
+          <p className="mt-3 text-center font-light text-ink/60">Un aperçu de mon univers.</p>
+          <Suspense fallback={<p className="mt-10 text-center text-ink/50">Chargement...</p>}>
+            <GalleryList />
+          </Suspense>
+        </div>
       </section>
     </main>
   );
