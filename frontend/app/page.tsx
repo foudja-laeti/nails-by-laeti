@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import GalleryGrid, { type GalleryItem } from "@/components/GalleryGrid";
+import BookingForm from "@/components/BookingForm";
 
 type Prestation = {
   id: number;
@@ -61,6 +62,10 @@ async function GalleryList() {
   return <GalleryGrid items={items} />;
 }
 
+async function BookingSection() {
+  const [prestations, gallery] = await Promise.all([getPrestations(), getGallery()]);
+  return <BookingForm prestations={prestations} gallery={gallery} />;
+}
 export default function Home() {
   return (
     <main>
@@ -83,6 +88,15 @@ export default function Home() {
             <GalleryList />
           </Suspense>
         </div>
+      </section>
+            <section id="rdv" className="mx-auto max-w-3xl px-6 py-24">
+        <h2 className="text-center font-display text-4xl">Prendre rendez-vous</h2>
+        <p className="mt-3 text-center font-light text-ink/60">
+          Choisissez votre créneau, je confirme votre demande rapidement.
+        </p>
+        <Suspense fallback={<p className="mt-10 text-center text-ink/50">Chargement...</p>}>
+          <BookingSection />
+        </Suspense>
       </section>
     </main>
   );
