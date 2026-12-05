@@ -62,6 +62,11 @@ export default function BookingForm({
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
+  const [inspirationUrl, setInspirationUrl] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+
   const photos = gallery.filter((item) => item.mediaType === "PHOTO");
 
   async function loadSlots(nextPrestationId: number | null, nextDate: string) {
@@ -104,6 +109,45 @@ export default function BookingForm({
     setContact((previous) => ({ ...previous, [field]: value }));
   }
 
+  async function handleFile(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setUploadError("La photo est trop lourde (5 Mo maximum).");
+      return;
+    }
+    setUploadError("");
+    setUploading(true);
+    try {
+      const data = new FormData();
+      data.append("file", file);
+      const res = await fetch(`${API_URL}/api/uploads`, { method: "POST", body: data });
+      if (!res.ok) {
+        setUploadError(
+          res.status === 415
+            ? "Format non accepté (JPG, PNG ou WebP)."
+            : "L'envoi de la photo a échoué.",
+        );
+        return;
+      }
+      const json: { url: string } = await res.json();
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      setPreviewUrl(URL.createObjectURL(file));
+      setInspirationUrl(json.url);
+    } catch {
+      setUploadError("Impossible de joindre le serveur.");
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  function removeInspiration() {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(null);
+    setInspirationUrl(null);
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!prestationId || !slot) return;
@@ -117,6 +161,7 @@ export default function BookingForm({
           prestationId,
           galleryItemId,
           nailShape: shape,
+          inspirationUrl,
           clientName: contact.clientName,
           clientEmail: contact.clientEmail,
           clientPhone: contact.clientPhone,
@@ -223,6 +268,42 @@ export default function BookingForm({
             </button>
           ))}
         </div>
+
+        <div className="mt-6">
+          <p className="text-sm font-medium">Ou envoyez votre propre inspiration</p>
+          {previewUrl ? (
+            <div className="mt-3 flex items-center gap-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={previewUrl}
+                alt="Votre inspiration"
+                className="h-24 w-24 rounded-xl object-cover"
+              />
+              <button
+                type="button"
+                onClick={removeInspiration}
+                className="text-sm text-blush-700 underline"
+              >
+                Retirer
+              </button>
+            </div>
+          ) : (
+            <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-blush-200 bg-blush-50/50 px-6 py-8 text-center transition hover:border-blush-400 hover:bg-blush-50">
+              <span className="font-medium text-blush-700">
+                {uploading ? "Envoi en cours..." : "Choisir une photo"}
+              </span>
+              <span className="mt-1 text-xs text-ink/50">JPG, PNG ou WebP, 5 Mo maximum</span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleFile}
+                disabled={uploading}
+                className="hidden"
+              />
+            </label>
+          )}
+          {uploadError && <p className="mt-2 text-sm text-blush-700">{uploadError}</p>}
+        </div>
       </div>
 
       <div>
@@ -314,7 +395,7 @@ export default function BookingForm({
 
       <motion.button
         type="submit"
-        disabled={!prestationId || !slot || status === "sending"}
+        disabled={!prestationId || !slot || uploading || status === "sending"}
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.97 }}
         className="w-full rounded-full bg-blush-500 px-8 py-4 font-medium text-white shadow-lg shadow-blush-300/50 disabled:cursor-not-allowed disabled:opacity-50"

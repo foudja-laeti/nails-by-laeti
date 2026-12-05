@@ -4,12 +4,6 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/nails_db
     username: postgres
-    password: ${DB_PASspring:
-  application:
-    name: backend
-  datasource:
-    url: jdbc:postgresql://localhost:5432/nails_db
-    username: postgres
     password: ${DB_PASSWORD}
   servlet:
     multipart:
@@ -17,4 +11,4 @@ spring:
       max-request-size: 6MB
 
 app:
-  upload-dir: uploadsSWORD}
+  upload-dir: uploads
