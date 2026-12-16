@@ -43,10 +43,10 @@ async function PrestationList() {
     <ul className="mx-auto mt-14 max-w-2xl divide-y divide-gold-400/40 border-y border-gold-400/40">
       {prestations.map((p) => (
         <li key={p.id} className="flex items-baseline justify-between gap-6 py-6">
-          <div>
+          
             <p className="font-display text-2xl font-medium">{p.name}</p>
-            <p className="mt-1 text-sm font-light text-ink/60">{p.durationMinutes} min</p>
-          </div>
+           
+          
           <p className="font-display text-3xl text-blush-600">{formatPrice(p.priceCents)}</p>
         </li>
       ))}

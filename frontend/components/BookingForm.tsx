@@ -219,8 +219,7 @@ export default function BookingForm({
               }`}
             >
               <p className="font-medium">{p.name}</p>
-              <p className="text-sm text-ink/50">
-                {p.durationMinutes} min · {formatPrice(p.priceCents)}
+              <p className="text-sm text-ink/50">{formatPrice(p.priceCents)}
               </p>
             </button>
           ))}
