@@ -40,17 +40,14 @@ async function PrestationList() {
   const prestations = await getPrestations();
 
   return (
-    <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+    <ul className="mx-auto mt-14 max-w-2xl divide-y divide-gold-400/40 border-y border-gold-400/40">
       {prestations.map((p) => (
-        <li
-          key={p.id}
-          className="flex items-center justify-between rounded-2xl border border-blush-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-blush-200/50"
-        >
+        <li key={p.id} className="flex items-baseline justify-between gap-6 py-6">
           <div>
-            <p className="font-medium">{p.name}</p>
-            <p className="text-sm text-ink/50">{p.durationMinutes} min</p>
+            <p className="font-display text-2xl font-medium">{p.name}</p>
+            <p className="mt-1 text-sm font-light text-ink/60">{p.durationMinutes} min</p>
           </div>
-          <p className="font-display text-2xl text-blush-600">{formatPrice(p.priceCents)}</p>
+          <p className="font-display text-3xl text-blush-600">{formatPrice(p.priceCents)}</p>
         </li>
       ))}
     </ul>
@@ -66,34 +63,44 @@ async function BookingSection() {
   const [prestations, gallery] = await Promise.all([getPrestations(), getGallery()]);
   return <BookingForm prestations={prestations} gallery={gallery} />;
 }
+
+function SectionTitle({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <div className="text-center">
+      <h2 className="font-display text-5xl font-medium">{title}</h2>
+      <div className="mx-auto mt-6 h-px w-16 bg-gold-400" />
+      <p className="mt-5 font-light text-ink/65">{subtitle}</p>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <main>
       <Navbar />
       <Hero />
 
-      <section id="tarifs" className="mx-auto max-w-4xl px-6 py-24">
-        <h2 className="text-center font-display text-4xl">Mes prestations</h2>
-        <p className="mt-3 text-center font-light text-ink/60">Des tarifs clairs, sans surprise.</p>
+      <section id="tarifs" className="mx-auto max-w-4xl px-6 py-28">
+        <SectionTitle title="Mes prestations" subtitle="Des tarifs clairs, sans surprise." />
         <Suspense fallback={<p className="mt-10 text-center text-ink/50">Chargement...</p>}>
           <PrestationList />
         </Suspense>
       </section>
 
-      <section id="galerie" className="bg-blush-50 py-24">
+      <section id="galerie" className="bg-blush-50 py-28">
         <div className="mx-auto max-w-5xl px-6">
-          <h2 className="text-center font-display text-4xl">Mes réalisations</h2>
-          <p className="mt-3 text-center font-light text-ink/60">Un aperçu de mon univers.</p>
+          <SectionTitle title="Mes réalisations" subtitle="Choisissez votre forme, laissez-vous inspirer." />
           <Suspense fallback={<p className="mt-10 text-center text-ink/50">Chargement...</p>}>
             <GalleryList />
           </Suspense>
         </div>
       </section>
-            <section id="rdv" className="mx-auto max-w-3xl px-6 py-24">
-        <h2 className="text-center font-display text-4xl">Prendre rendez-vous</h2>
-        <p className="mt-3 text-center font-light text-ink/60">
-          Choisissez votre créneau, je confirme votre demande rapidement.
-        </p>
+
+      <section id="rdv" className="mx-auto max-w-3xl px-6 py-28">
+        <SectionTitle
+          title="Prendre rendez-vous"
+          subtitle="Choisissez votre créneau, je confirme votre demande rapidement."
+        />
         <Suspense fallback={<p className="mt-10 text-center text-ink/50">Chargement...</p>}>
           <BookingSection />
         </Suspense>
