@@ -11,10 +11,11 @@ public class CorsConfig implements WebMvcConfigurer {
     @Value("${app.cors.allowed-origin:http://localhost:3000}")
     private String allowedOrigin;
 
-    @Override
+       @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
                 .allowedOrigins(allowedOrigin)
-                .allowedMethods("GET", "POST");
+                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE")
+                .allowedHeaders("Authorization", "Content-Type");
     }
 }

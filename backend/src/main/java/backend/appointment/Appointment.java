@@ -83,7 +83,18 @@ public class Appointment {
         this.endAt = endAt;
         this.status = AppointmentStatus.PENDING;
     }
-
+    public void changeStatus(AppointmentStatus next) {
+        boolean allowed = switch (this.status) {
+            case PENDING -> next == AppointmentStatus.CONFIRMED || next == AppointmentStatus.CANCELLED;
+            case CONFIRMED -> next == AppointmentStatus.CANCELLED || next == AppointmentStatus.COMPLETED;
+            case CANCELLED, COMPLETED -> false;
+        };
+        if (!allowed) {
+            throw new IllegalStateException(
+                    "Passage impossible de " + this.status + " à " + next);
+        }
+        this.status = next;
+    }
     public Long getId() { return id; }
     public Prestation getPrestation() { return prestation; }
     public GalleryItem getGalleryItem() { return galleryItem; }

@@ -35,14 +35,31 @@ public class GalleryItem {
     @Column(name = "shape")
     private NailShape shape;
 
-    @Column(name = "created_at")
+    @Column(name = "created_at", insertable = false, updatable = false)
     private OffsetDateTime createdAt;
+
+    protected GalleryItem() {
+    }
+
+    public GalleryItem(String title, String mediaUrl, MediaType mediaType, String category, NailShape shape) {
+        this.title = title;
+        this.mediaUrl = mediaUrl;
+        this.mediaType = mediaType;
+        this.category = category;
+        this.shape = shape;
+    }
+
+    public void update(String title, String category, NailShape shape) {
+        this.title = title;
+        this.category = category;
+        this.shape = shape;
+    }
 
     public Long getId() { return id; }
     public String getTitle() { return title; }
     public String getMediaUrl() { return mediaUrl; }
     public MediaType getMediaType() { return mediaType; }
     public String getCategory() { return category; }
-    public OffsetDateTime getCreatedAt() { return createdAt; }
     public NailShape getShape() { return shape; }
+    public OffsetDateTime getCreatedAt() { return createdAt; }
 }
