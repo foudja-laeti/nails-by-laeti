@@ -1,5 +1,5 @@
 "use client";
-
+import { mediaSrc } from "@/components/media";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { API_URL, UnauthorizedError, adminFetch } from "@/components/admin/api";
 import type { AdminAppointment, AppointmentStatus } from "@/components/admin/types";
@@ -178,27 +178,13 @@ export default function AppointmentsDashboard({
   ];
 
   return (
-    <div className="min-h-screen bg-pearl">
-      <header className="sticky top-0 z-20 border-b border-gold-400/40 bg-pearl/90 backdrop-blur">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-6 py-4">
-          <p className="font-display text-2xl font-medium">Nails by Laeti · Administration</p>
-          <div className="flex items-center gap-4 text-sm">
+    <div>
+        <div className="mx-auto flex max-w-4xl items-center justify-end gap-4 px-6 pt-6 text-sm">
             {updatedAt && <span className="text-ink/50">Mis à jour à {updatedAt}</span>}
             <button onClick={load} className="underline">
-              Actualiser
+            Actualiser
             </button>
-            <a href="/" className="underline">
-              Voir le site
-            </a>
-            <button
-              onClick={() => onLogout()}
-              className="rounded-full border border-blush-300 px-4 py-1.5 font-medium text-blush-700 hover:bg-blush-50"
-            >
-              Déconnexion
-            </button>
-          </div>
         </div>
-      </header>
 
       <main className="mx-auto max-w-4xl px-6 py-10">
         {newCount > 0 && (

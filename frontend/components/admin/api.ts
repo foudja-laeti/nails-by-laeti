@@ -7,13 +7,21 @@ export async function adminFetch(
   token: string,
   options: { method?: string; body?: unknown } = {},
 ) {
+  const isForm = options.body instanceof FormData;
+  const hasJson = options.body !== undefined && !isForm;
+
   const res = await fetch(`${API_URL}${path}`, {
     method: options.method ?? "GET",
     headers: {
       Authorization: `Bearer ${token}`,
-      ...(options.body !== undefined ? { "Content-Type": "application/json" } : {}),
+      ...(hasJson ? { "Content-Type": "application/json" } : {}),
     },
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    body:
+      options.body === undefined
+        ? undefined
+        : isForm
+          ? (options.body as FormData)
+          : JSON.stringify(options.body),
   });
   if (res.status === 401) {
     throw new UnauthorizedError();

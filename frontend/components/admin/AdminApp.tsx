@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import AppointmentsDashboard from "@/components/admin/AppointmentsDashboard";
+import AdminShell from "@/components/admin/AdminShell";
 import LoginForm from "@/components/admin/LoginForm";
 
 const TOKEN_KEY = "nails-admin-token";
@@ -52,5 +52,5 @@ export default function AdminApp() {
     return <LoginForm onLogin={handleLogin} notice={notice} />;
   }
 
-  return <AppointmentsDashboard token={token} onLogout={handleLogout} />;
+  return <AdminShell token={token} onLogout={handleLogout} />;
 }

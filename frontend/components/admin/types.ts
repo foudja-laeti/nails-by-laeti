@@ -17,3 +17,12 @@ export type AdminAppointment = {
   status: AppointmentStatus;
   createdAt: string;
 };
+
+export type GalleryEntry = {
+  id: number;
+  title: string;
+  mediaUrl: string;
+  mediaType: "PHOTO" | "VIDEO";
+  category: string;
+  shape: string;
+};

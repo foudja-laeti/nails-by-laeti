@@ -1,5 +1,5 @@
 "use client";
-
+import { isUploaded, mediaSrc } from "@/components/media";
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -72,7 +72,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
           >
             {item.mediaType === "VIDEO" ? (
               <video
-                src={item.mediaUrl}
+                src={mediaSrc(item.mediaUrl)}
                 muted
                 loop
                 playsInline
@@ -81,7 +81,8 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
               />
             ) : (
               <Image
-                src={item.mediaUrl}
+                src={mediaSrc(item.mediaUrl)}
+                unoptimized={isUploaded(item.mediaUrl)}
                 alt={item.title}
                 fill
                 sizes="(min-width: 768px) 33vw, 50vw"
